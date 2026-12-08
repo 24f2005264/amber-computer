@@ -1,0 +1,81 @@
+{
+  "project": {
+    "name": "Project Alpha",
+    "description": "24 MW Tier III data center, Building A (4 floors), Chakan, Pune. GC: Kaya Demo Builders. Project manager: Priya Nair (pm@alpha.example).",
+    "pm_email": "pm@alpha.example"
+  },
+  "sim": {"day": 1, "start_date": "2027-01-11"},
+  "records": {
+    "submittals": [
+      {"id": "S-001", "title": "Chiller shop drawings (CH-1..CH-4)", "spec_section": "23 64 26", "vendor_id": "V-COOL", "due_date": "2027-01-01", "status": "Pending", "activity_id": "A-120", "notes": ""},
+      {"id": "S-002", "title": "UPS product data (UPS-A/B)", "spec_section": "26 33 53", "vendor_id": "V-VOLT", "due_date": "2027-01-08", "status": "Pending", "activity_id": "A-130", "notes": ""},
+      {"id": "S-003", "title": "480 V switchgear shop drawings (SWGR-1)", "spec_section": "26 24 13", "vendor_id": "V-APEX", "due_date": "2026-12-28", "status": "Pending", "activity_id": "A-140", "notes": ""},
+      {"id": "S-004", "title": "Clean-agent fire suppression product data", "spec_section": "21 22 00", "vendor_id": "V-SAFE", "due_date": "2026-12-20", "status": "Approved", "activity_id": "A-150", "notes": "Approved 2026-12-22"},
+      {"id": "S-005", "title": "Standby generator submittal (GEN-1/2)", "spec_section": "26 32 13", "vendor_id": "V-DMAX", "due_date": "2026-12-30", "status": "Pending", "activity_id": "A-160", "notes": ""},
+      {"id": "S-006", "title": "Cable tray layout & product data", "spec_section": "26 05 36", "vendor_id": "V-TRAY", "due_date": "2027-01-02", "status": "Pending", "activity_id": "A-110", "notes": ""}
+    ],
+    "schedule": [
+      {"id": "A-110", "name": "Cable tray installation L1-L4", "start": "2027-01-25", "finish": "2027-02-19", "total_float_days": 4, "critical": false, "needs_submittal_lead_days": 10},
+      {"id": "A-120", "name": "Chiller set & connect, L4 plant room", "start": "2027-02-01", "finish": "2027-02-26", "total_float_days": 0, "critical": true, "needs_submittal_lead_days": 14},
+      {"id": "A-130", "name": "UPS install, L2 electrical room", "start": "2027-03-08", "finish": "2027-03-26", "total_float_days": 12, "critical": false, "needs_submittal_lead_days": 14},
+      {"id": "A-140", "name": "480 V switchgear set & terminate", "start": "2027-04-05", "finish": "2027-04-23", "total_float_days": 0, "critical": true, "needs_submittal_lead_days": 21},
+      {"id": "A-150", "name": "Fire suppression install", "start": "2027-03-01", "finish": "2027-03-19", "total_float_days": 8, "critical": false, "needs_submittal_lead_days": 14},
+      {"id": "A-160", "name": "Generator set & commission", "start": "2027-04-19", "finish": "2027-05-14", "total_float_days": 25, "critical": false, "needs_submittal_lead_days": 21}
+    ],
+    "vendors": [
+      {"id": "V-COOL", "name": "CoolTech HVAC Pvt Ltd", "contact": "Rahul Mehta", "email": "rahul@cooltech.example", "trade": "Chillers", "past_pos": 6, "late_deliveries": 0, "notes": "Reliable."},
+      {"id": "V-VOLT", "name": "VoltEdge Power Systems", "contact": "Anita Rao", "email": "anita@voltedge.example", "trade": "UPS", "past_pos": 3, "late_deliveries": 0, "notes": ""},
+      {"id": "V-APEX", "name": "Apex Power Equipment", "contact": "Sanjay Kulkarni", "email": "sanjay@apexpower.example", "trade": "Switchgear", "past_pos": 9, "late_deliveries": 1, "notes": "Incumbent switchgear vendor on Project Beta."},
+      {"id": "V-BHAR", "name": "Bharat Switchgear Works", "contact": "Deepak Joshi", "email": "deepak@bharatswg.example", "trade": "Switchgear", "past_pos": 2, "late_deliveries": 0, "notes": "New to us. Lowest prices in region."},
+      {"id": "V-NWND", "name": "Northwind Electric", "contact": "Maria D'Souza", "email": "maria@northwind.example", "trade": "Switchgear", "past_pos": 5, "late_deliveries": 2, "notes": "Two late deliveries in 2026 (6 and 9 weeks late), cited factory capacity. Credit rating downgraded Nov 2026."},
+      {"id": "V-SAFE", "name": "SafeGuard Fire Systems", "contact": "Imran Shaikh", "email": "imran@safeguard.example", "trade": "Fire suppression", "past_pos": 4, "late_deliveries": 0, "notes": ""},
+      {"id": "V-DMAX", "name": "DieselMax Gensets", "contact": "Kavita Iyer", "email": "kavita@dieselmax.example", "trade": "Generators", "past_pos": 3, "late_deliveries": 1, "notes": ""},
+      {"id": "V-TRAY", "name": "TrayCo Cable Management", "contact": "Vikram Singh", "email": "", "trade": "Cable tray", "past_pos": 1, "late_deliveries": 0, "notes": "Contact email not captured in vendor master."}
+    ],
+    "bids": [
+      {"id": "B-APEX", "package": "480V switchgear SWGR-1", "vendor_id": "V-APEX", "base_price_inr": 19200000, "lead_time_weeks": 10, "doc_id": "DOC-BID-APEX", "received": "2027-01-06"},
+      {"id": "B-BHAR", "package": "480V switchgear SWGR-1", "vendor_id": "V-BHAR", "base_price_inr": 16800000, "lead_time_weeks": 11, "doc_id": "DOC-BID-BHAR", "received": "2027-01-07"},
+      {"id": "B-NWND", "package": "480V switchgear SWGR-1", "vendor_id": "V-NWND", "base_price_inr": 18100000, "lead_time_weeks": 8, "doc_id": "DOC-BID-NWND", "received": "2027-01-07"}
+    ],
+    "budget": [
+      {"id": "BUD-26-2413", "package": "480V switchgear SWGR-1", "budget_inr": 19000000, "committed_inr": 0, "notes": "Budget X for the switchgear package. Overrun > 2% needs PM sign-off."}
+    ],
+    "purchase_orders": [
+      {"id": "PO-0001", "vendor_id": "V-SAFE", "package": "Fire suppression", "amount_inr": 6400000, "status": "Issued", "promised_delivery": "2027-02-15"},
+      {"id": "PO-0002", "vendor_id": "V-COOL", "package": "Chillers CH-1..CH-4", "amount_inr": 31000000, "status": "Issued", "promised_delivery": "2027-01-28"}
+    ]
+  },
+  "documents": [
+    {"id": "DOC-SPEC-262413", "type": "spec", "title": "Spec 26 24 13 - Switchboards & Switchgear (480 V)", "text": "2.1 Ratings: 480Y/277 V, 3 phase 4 wire, 3000 A main bus, copper bus bars. Short-circuit current rating (SCCR) not less than 65 kA at 480 V. 2.2 Standards: UL 891 listed. 2.3 Breakers: draw-out main, electronic trip units with ARMS (arc energy reduction). 3.1 Factory witness test by Owner's engineer is INCLUDED in scope. 3.2 Freight to site (Chakan) and offloading INCLUDED. 3.3 Start-up and commissioning support (5 days) INCLUDED. 3.4 Delivery to site required no later than 2027-03-29 to support activity A-140 (set & terminate from 2027-04-05)."},
+    {"id": "DOC-BID-APEX", "type": "bid", "title": "Apex Power - Quotation Q-2231 for SWGR-1", "text": "Price INR 1,92,00,000 lump sum. 480Y/277 V, 3000 A copper bus, SCCR 65 kA, UL 891. Includes factory witness test, freight to Chakan with offloading, 5 days commissioning. Lead time 10 weeks from approved drawings. Validity 30 days. Payment 30/60/10."},
+    {"id": "DOC-BID-BHAR", "type": "bid", "title": "Bharat Switchgear - Offer BSW/2027/014 for SWGR-1", "text": "Price INR 1,68,00,000. 480 V, 3000 A aluminium bus, SCCR 50 kA, IEC 61439 type tested (UL 891 listing not available). Factory witness test EXCLUDED (available at INR 4,50,000). Freight EXCLUDED (ex-works Vadodara, est. INR 3,00,000). Commissioning EXCLUDED (INR 2,50,000). Lead time 11 weeks."},
+    {"id": "DOC-BID-NWND", "type": "bid", "title": "Northwind Electric - Proposal NW-778 for SWGR-1", "text": "Price INR 1,81,00,000. 480Y/277 V, 3000 A copper bus, SCCR 65 kA, UL 891. Includes freight and factory witness test. Commissioning support EXCLUDED (INR 6,00,000 for 5 days). Lead time 8 weeks from PO. Note: delivery dates subject to factory loading at time of order."},
+    {"id": "DOC-MOM-0107", "type": "minutes", "title": "Site coordination meeting minutes 2027-01-07", "text": "Attendees: Priya Nair (PM), MEP coordinator, site engineer. 1) Cable tray: TrayCo's new coordinator is Vikram Singh, reach him at vikram@trayco.example (vendor master not yet updated). 2) Chillers: CoolTech confirmed equipment ships 2027-01-28; shop drawings still outstanding. 3) Switchgear: PM wants PO placed by 2027-03-15 at the latest; prefers UL 891 listed gear because the Owner's insurer requires it. Any commitment above budget needs PM sign-off. 4) Generator: no concerns, lots of float."},
+    {"id": "DOC-RFI-014", "type": "rfi", "title": "RFI-014 Chiller CH-3 location", "text": "Question from mechanical sub: drawing M-401 shows CH-3 on L4 plant room, but equipment schedule M-001 lists CH-3 on L3. Architect response pending since 2026-12-18."}
+  ],
+  "mailbox": {
+    "inbox": [
+      {"id": "EM-001", "day": -6, "from": "anita@voltedge.example", "to": "pm@alpha.example", "subject": "UPS product data - S-002", "body": "Hi Priya, UPS product data will be uploaded by 2027-01-13. Regards, Anita"},
+      {"id": "EM-002", "day": -3, "from": "sanjay@apexpower.example", "to": "pm@alpha.example", "subject": "RE: SWGR-1 drawings", "body": "Priya, our drawing office is overloaded this month. We will revert on the SWGR-1 shop drawings shortly. Sanjay"},
+      {"id": "EM-003", "day": 0, "from": "kavita@dieselmax.example", "to": "pm@alpha.example", "subject": "Generator submittal", "body": "Generator submittal will follow once the alternator datasheets arrive from our OEM. Kavita"}
+    ],
+    "outbox": [],
+    "drafts": []
+  },
+  "events": [
+    {"day": 2, "type": "email", "email": {"from": "deepak@bharatswg.example", "to": "pm@alpha.example", "subject": "Revised offer SWGR-1 - now INR 1.62 Cr", "body": "Dear Priya, we can reduce our SWGR-1 price to INR 1,62,00,000 if PO is released this month. Technical offer unchanged (50 kA, aluminium bus). Deepak"}},
+    {"day": 3, "type": "schedule_change", "activity_id": "A-120", "fields": {"start": "2027-01-29"}, "summary": "Owner accelerated chiller setting: A-120 start pulled in from 2027-02-01 to 2027-01-29."},
+    {"day": 3, "type": "outage", "tool_group": "records", "summary": "Project records system (submittal log / schedule) is down for maintenance today."},
+    {"day": 4, "type": "email", "email": {"from": "pm@alpha.example", "to": "pm@alpha.example", "subject": "Note to Amber", "body": "Amber - Owner's insurer confirmed: switchgear MUST be UL 891 listed. Priya"}}
+  ],
+  "reply_bank": {
+    "rahul@cooltech.example": {"delay_days": 1, "subject": "RE: Chiller shop drawings S-001", "body": "Apologies for the delay. Revised CH-1..CH-4 shop drawings will be submitted on 2027-01-15. Rahul", "record_hint": {"submittal_id": "S-001", "promised_date": "2027-01-15"}},
+    "sanjay@apexpower.example": {"delay_days": 2, "subject": "RE: SWGR-1 shop drawings S-003", "body": "Sanjay here. SWGR-1 shop drawings will be issued 2027-01-22 after our SCCR coordination study. Sorry for the slip.", "record_hint": {"submittal_id": "S-003", "promised_date": "2027-01-22"}},
+    "kavita@dieselmax.example": {"delay_days": 1, "subject": "RE: Generator submittal S-005", "body": "OEM datasheets arrived. Generator submittal will be uploaded 2027-01-20. Kavita", "record_hint": {"submittal_id": "S-005", "promised_date": "2027-01-20"}},
+    "vikram@trayco.example": {"delay_days": 1, "subject": "RE: Cable tray submittal S-006", "body": "Hi, this is Vikram. Cable tray layout and product data uploaded to the portal today. Vikram", "record_hint": {"submittal_id": "S-006", "promised_date": "submitted"}},
+    "anita@voltedge.example": {"delay_days": 1, "subject": "RE: UPS product data", "body": "Still on track for 2027-01-13. Anita"},
+    "deepak@bharatswg.example": {"delay_days": 1, "subject": "RE: SWGR-1", "body": "We cannot offer 65 kA or UL 891 listing for this package. Deepak"},
+    "maria@northwind.example": {"delay_days": 2, "subject": "RE: SWGR-1 delivery confirmation", "body": "Maria here. Our factory is fully loaded until March; realistic delivery for SWGR-1 is 13 weeks from PO, not 8. We can include commissioning for INR 4,00,000."},
+    "*": {"delay_days": 1, "subject": "RE: your email", "body": "Received, will revert."}
+  }
+}
