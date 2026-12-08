@@ -17,7 +17,7 @@ EXAMPLES = {
 
 STATUS_BADGE = {"running": "🟢 running", "needs_human": "🟠 needs you", "waiting_events": "🔵 waiting on events",
                 "done": "✅ done", "failed": "🔴 failed"}
-KIND_ICON = {"thought": "💭", "tool": "🔧", "specialist": "🧠", "approval": "✋", "action": "⚡", "pause": "⏸️",
+KIND_ICON = {"thought": "💭", "reasoning": "🧩", "tool": "🔧", "specialist": "🧠", "approval": "✋", "action": "⚡", "pause": "⏸️",
              "wake": "⏰", "human": "👤", "guard": "🛡️", "recovery": "♻️", "job": "📌"}
 
 

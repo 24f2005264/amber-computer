@@ -55,6 +55,12 @@ def _texts(msg: dict) -> str:
     return " ".join(b.get("text", "") for b in msg["content"] if isinstance(b, dict) and b.get("type") == "text").strip()
 
 
+def _reasoning(msg: dict) -> str:
+    """Summarized reasoning from thinking blocks (empty if the API omitted it)."""
+    return " ".join(b.get("thinking", "") for b in msg["content"]
+                    if isinstance(b, dict) and b.get("type") == "thinking").strip()
+
+
 class SimulatedCrash(Exception):
     pass
 
@@ -157,11 +163,15 @@ def run(job_id: str, world: World, max_steps: int | None = None, crash_after_fir
             tools=tools.TOOL_DEFS,
             messages=job["messages"],
             output_config={"effort": config.EFFORT},
+            thinking={"type": "adaptive", "display": "summarized"},
             cache_control={"type": "ephemeral"},
         )
         assistant = {"role": "assistant", "content": llm.dump_content(resp.content)}
         job["messages"].append(assistant)
         job["steps"] += 1
+        reasoning = _reasoning(assistant)
+        if reasoning:
+            store.log(job["id"], world.day, "reasoning", "amber", None, reasoning)
         note = _texts(assistant)
         if note:
             store.log(job["id"], world.day, "thought", "amber", None, note)

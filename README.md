@@ -38,6 +38,7 @@ PM (plain English job) â”€â”€â–º Amber orchestrator (Claude Opus 5
 ```bash
 pip install -r requirements.txt
 cp .env.example .env        # add ANTHROPIC_API_KEY
+python check_setup.py       # confirms the key works
 python -m streamlit run app.py
 python tests/test_offline.py   # offline tests with a scripted model, no key needed
 ```
