@@ -1,10 +1,9 @@
-"""Amber Computer: control room UI (Streamlit)."""
+﻿"""Amber Computer: control room UI (Streamlit)."""
 import json
-import os
 
 import streamlit as st
 
-from amber import agent, store
+from amber import agent, llm, store
 from amber.world import World
 
 st.set_page_config(page_title="Amber Computer", page_icon="🟧", layout="wide")
@@ -21,6 +20,13 @@ KIND_ICON = {"thought": "💭", "reasoning": "🧩", "tool": "🔧", "specialist
              "wake": "⏰", "human": "👤", "guard": "🛡️", "recovery": "♻️", "job": "📌"}
 
 
+def clear_session():
+    """Forget UI state (simulates a restart) but keep the API key the user typed."""
+    for k in list(st.session_state.keys()):
+        if k != "api_key":
+            del st.session_state[k]
+
+
 def world() -> World:
     return World()  # re-read from disk every render: the disk is the source of truth
 
@@ -32,6 +38,8 @@ def run_job(job_id, crash=False):
             agent.run(job_id, w, crash_after_first_tool=crash)
         except agent.SimulatedCrash as e:
             st.session_state["flash"] = f"💥 {e}. Click 'Restart agent' to recover."
+        except llm.MissingAPIKey as e:
+            st.session_state["flash"] = f"🔑 {e} The job is saved and will continue once a key is added."
         except Exception as e:  # surface API/network errors without losing state
             st.session_state["flash"] = f"⚠️ Agent stopped: {type(e).__name__}: {e}. State is saved; press Run to continue."
 
@@ -41,8 +49,13 @@ w = world()
 with st.sidebar:
     st.title("🟧 Amber Computer")
     st.caption("Long-horizon agent for construction (Track 01)")
-    if not os.getenv("ANTHROPIC_API_KEY"):
-        st.error("ANTHROPIC_API_KEY not set. Add it to .env")
+    key_in = st.text_input("Anthropic API key", value="", type="password", placeholder="sk-ant-...", key="api_key",
+                           help="Kept only in this browser session. Never saved to disk or sent anywhere except the Anthropic API.")
+    llm.set_api_key(key_in)
+    if llm.has_api_key():
+        st.success("API key ready", icon="🔑")
+    else:
+        st.warning("Paste an Anthropic API key to let Amber work.", icon="🔑")
     st.metric("Simulated day", f"Day {w.day}", w.today)
     if w.data.get("outages_today"):
         st.warning("Outage today: " + ", ".join(w.data["outages_today"]))
@@ -55,7 +68,7 @@ with st.sidebar:
         st.rerun()
     if st.button("♻️ Restart agent (resume all jobs)", use_container_width=True,
                  help="Simulates a process restart: nothing is held in memory, every job resumes from the saved store."):
-        st.session_state.clear()
+        clear_session()
         resumed = [j["id"] for j in store.list_jobs() if j["status"] == "running"]
         for jid in resumed:
             run_job(jid)
@@ -66,7 +79,7 @@ with st.sidebar:
         if st.button("Reset world and jobs", type="secondary"):
             w.reset()
             store.reset()
-            st.session_state.clear()
+            clear_session()
             st.rerun()
 
 if msg := st.session_state.pop("flash", None):
@@ -79,7 +92,8 @@ with c2:
     pick = st.radio("Examples", list(EXAMPLES), index=0, label_visibility="collapsed")
 with c1:
     goal = st.text_area("Job in plain English", value=EXAMPLES[pick], height=90, label_visibility="collapsed")
-if st.button("▶️ Start job", type="primary"):
+if st.button("▶️ Start job", type="primary", disabled=not llm.has_api_key(),
+             help=None if llm.has_api_key() else "Add your API key in the sidebar first"):
     job = agent.new_job(goal, world())
     st.session_state["sel"] = job["id"]
     run_job(job["id"], crash=st.session_state.get("crash", False))

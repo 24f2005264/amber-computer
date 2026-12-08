@@ -1,18 +1,40 @@
 """Thin wrapper around the Anthropic SDK used by the orchestrator and the specialists."""
 from __future__ import annotations
 
+import os
+
 import anthropic
 
 from . import config
 
 _client: anthropic.Anthropic | None = None
+_api_key: str | None = None  # set from the UI for this session; never written to disk
 _fallbacks_ok = config.USE_FALLBACKS
+
+
+class MissingAPIKey(Exception):
+    pass
+
+
+def set_api_key(key: str | None):
+    """Use a key entered in the UI. Empty means fall back to the environment/.env."""
+    global _api_key, _client
+    key = (key or "").strip() or None
+    if key != _api_key:
+        _api_key, _client = key, None
+
+
+def has_api_key() -> bool:
+    env = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    return bool(_api_key or (env and not env.endswith("...")))
 
 
 def client() -> anthropic.Anthropic:
     global _client
     if _client is None:
-        _client = anthropic.Anthropic()
+        if not has_api_key():
+            raise MissingAPIKey("No Anthropic API key. Paste one in the sidebar (or set ANTHROPIC_API_KEY in .env).")
+        _client = anthropic.Anthropic(api_key=_api_key) if _api_key else anthropic.Anthropic()
     return _client
 
 

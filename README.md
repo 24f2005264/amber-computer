@@ -37,11 +37,12 @@ PM (plain English job) â”€â”€â–º Amber orchestrator (Claude Opus 5
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env        # add ANTHROPIC_API_KEY
-python check_setup.py       # confirms the key works
 python -m streamlit run app.py
+# then paste your Anthropic API key into the sidebar field (kept only for that browser session)
 python tests/test_offline.py   # offline tests with a scripted model, no key needed
 ```
+
+Prefer a file? Put `ANTHROPIC_API_KEY=...` in `.env` (see `.env.example`) and run `python check_setup.py` to confirm it works.
 
 ## Demo script (about 3 minutes)
 
